@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex">
 
   <title>Redirecting…</title>
 
@@ -12,81 +11,124 @@
       box-sizing: border-box;
     }
 
+    html,
     body {
+      width: 100%;
+      height: 100%;
       margin: 0;
-      min-height: 100vh;
+    }
+
+    body {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
-        Roboto, Helvetica, Arial, sans-serif;
+
       background: #f8fafc;
       color: #0f172a;
+
+      font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif;
     }
 
-    .redirect-container {
-      text-align: center;
+    .container {
+      width: 100%;
+      max-width: 520px;
       padding: 40px 24px;
-      max-width: 500px;
+      text-align: center;
     }
 
     .spinner {
-      width: 48px;
-      height: 48px;
-      margin: 0 auto 26px;
-      border: 3px solid #e2e8f0;
+      width: 52px;
+      height: 52px;
+
+      margin: 0 auto 28px;
+
+      border: 4px solid #e2e8f0;
       border-top-color: #0f172a;
+
       border-radius: 50%;
-      animation: spin 0.9s linear infinite;
+
+      animation: spin 1s linear infinite;
     }
 
     h1 {
       margin: 0 0 12px;
-      font-size: 26px;
+
+      font-size: 28px;
       font-weight: 600;
       letter-spacing: -0.02em;
     }
 
-    p {
+    .message {
       margin: 0;
+
       color: #64748b;
-      font-size: 15px;
+      font-size: 16px;
       line-height: 1.6;
     }
 
-    .countdown {
-      margin-top: 18px;
-      font-size: 14px;
-      color: #94a3b8;
+    .timer {
+      margin-top: 20px;
+
+      font-size: 15px;
+      color: #475569;
+    }
+
+    .timer strong {
+      font-size: 18px;
+      color: #0f172a;
     }
 
     .progress {
-      width: 240px;
-      height: 3px;
-      margin: 24px auto 0;
+      width: 280px;
+      height: 4px;
+
+      margin: 26px auto 0;
+
       background: #e2e8f0;
       border-radius: 999px;
+
       overflow: hidden;
     }
 
     .progress-bar {
       width: 0%;
       height: 100%;
+
       background: #0f172a;
+
       animation: progress 10s linear forwards;
     }
 
-    a {
-      color: #0f172a;
-      text-decoration: none;
-      font-weight: 500;
+    .manual-link {
+      margin-top: 28px;
+
+      font-size: 14px;
+      color: #94a3b8;
     }
 
-    a:hover {
+    .manual-link a {
+      color: #0f172a;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .manual-link a:hover {
       text-decoration: underline;
     }
 
     @keyframes spin {
+      from {
+        transform: rotate(0deg);
+      }
+
       to {
         transform: rotate(360deg);
       }
@@ -103,9 +145,13 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .spinner,
+      .spinner {
+        animation: none;
+      }
+
       .progress-bar {
         animation: none;
+        width: 100%;
       }
     }
   </style>
@@ -113,47 +159,59 @@
 
 <body>
 
-  <main class="redirect-container">
+  <div class="container">
 
-    <div class="spinner" aria-hidden="true"></div>
+    <div class="spinner"></div>
 
     <h1>I’m redirecting you</h1>
 
-    <p>
+    <p class="message">
       Please wait a moment while I take you to my website.
     </p>
 
-    <div class="countdown">
-      Redirecting in <span id="countdown">10</span> seconds…
+    <div class="timer">
+      Redirecting in <strong id="seconds">10</strong> seconds
     </div>
 
-    <div class="progress" aria-hidden="true">
+    <div class="progress">
       <div class="progress-bar"></div>
     </div>
 
-    <p style="margin-top: 22px; font-size: 13px;">
-      If you are not redirected automatically,
-      <a href="https://abishekprabakaran.com/">click here</a>.
-    </p>
+    <div class="manual-link">
+      Not redirected?
+      <a href="https://abishekprabakaran.com/">
+        Continue to my website
+      </a>
+    </div>
 
-  </main>
+  </div>
 
   <script>
-    let seconds = 10;
-    const countdown = document.getElementById("countdown");
+    (() => {
+      const redirectURL = "https://abishekprabakaran.com/";
+      const delay = 10000;
 
-    const timer = setInterval(() => {
-      seconds--;
-      countdown.textContent = seconds;
+      const secondsElement = document.getElementById("seconds");
 
-      if (seconds <= 0) {
-        clearInterval(timer);
-      }
-    }, 1000);
+      let remaining = 10;
 
-    setTimeout(() => {
-      window.location.replace("https://abishekprabakaran.com/");
-    }, 10000);
+      const countdown = setInterval(() => {
+        remaining--;
+
+        if (remaining >= 0) {
+          secondsElement.textContent = remaining;
+        }
+
+        if (remaining <= 0) {
+          clearInterval(countdown);
+        }
+      }, 1000);
+
+      // Redirect ONLY after the full 10 seconds.
+      setTimeout(() => {
+        window.location.href = redirectURL;
+      }, delay);
+    })();
   </script>
 
 </body>
