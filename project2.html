@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Face Expression Recognition | Abishek Prabakaran R</title>
+<meta name="description" content="A system that detects faces in images or video, recognizes the expression and maps it to a matching emoji.">
+<meta property="og:title" content="Face Expression Recognition | Abishek Prabakaran R"><meta property="og:description" content="A system that detects faces in images or video, recognizes the expression and maps it to a matching emoji."><meta property="og:type" content="website"><meta property="og:url" content="https://www.abishekprabakaran.com/project2.html">
+<link rel="canonical" href="https://www.abishekprabakaran.com/project2.html">
+<link rel="icon" href="favicon/favicon.ico" sizes="32x32"><link rel="icon" href="favicon/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="favicon/apple-touch-icon.png"><link rel="manifest" href="favicon/site.webmanifest">
+<meta name="theme-color" content="#1438c8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<link rel="stylesheet" href="redesign.css">
+<script src="redesign.js"></script>
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="name" href="index.html">Abishek Prabakaran R</a>
+<nav class="links" aria-label="Main"><a href="index.html#projects">Projects</a><a href="index.html#research">Research</a><a href="index.html#experience">Experience</a><a href="index.html#skills">Skills</a><a href="index.html#contact">Contact</a></nav>
+<button class="icon" type="button" id="theme" aria-label="Dark theme" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"></path></svg></button>
+<details class="menu"><summary class="icon" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary><nav aria-label="Mobile"><a href="index.html#projects">Projects</a><a href="index.html#research">Research</a><a href="index.html#experience">Experience</a><a href="index.html#skills">Skills</a><a href="index.html#contact">Contact</a></nav></details>
+</div></header><main id="main"><section class="case"><div class="wrap"><h1>Face Expression Recognition</h1><p>A system that detects faces in images or video, recognizes the expression and maps it to a matching emoji.</p><div class="btns"><a class="btn sun" href="https://github.com/Abijspy/Facial-Regonication-">GitHub</a><a class="btn ghost" href="https://www.researchgate.net/publication/372743093_FACE_DETECTION_EMOJI_PICKER">Paper on ResearchGate</a></div></div></section>
+<div class="wrap"><dl class="facts"><div><dt>Type</dt><dd>Computer vision</dd></div><div><dt>Team</dt><dd>3 people</dd></div><div><dt>Built with</dt><dd>Python, OpenCV, CNN, Viola-Jones</dd></div></dl>
+<div class="body"><section class="split"><h2>The problem</h2><div class="txt"><p>A computer has to find a face before it can read it, and faces arrive at different angles and sizes. The system needed to handle both steps, from raw image to named emotion.</p></div></section><section class="split"><h2>How it works</h2><div class="txt"><ul><li><strong>Detect.</strong> The Viola-Jones algorithm finds and extracts faces from the image or video.</li><li><strong>Prepare.</strong> Each face is aligned, rotated and resized.</li><li><strong>Classify.</strong> A CNN sorts the face into an emotion, such as happy or fear.</li></ul></div></section><section class="split"><h2>The result</h2><div class="txt"><p>Average accuracy rose with the size of the image set, from 75% with 50 images to 94% with 200.</p><div class="chart"><svg viewBox="0 0 480 330" role="img" aria-label="Line chart. Average accuracy: 75% with 50 images, 85% with 100 images, 94% with 200 images." fill="none" font-family="Archivo, sans-serif">
+<g stroke="#ffffff" stroke-opacity=".35" stroke-width="1.5"><path d="M56 40H470M56 160H470M56 280H470"></path></g>
+<g fill="#ffffff" font-size="20"><text x="0" y="46">100%</text><text x="0" y="166">75%</text><text x="0" y="286">50%</text></g>
+<path d="M110 160L265 111.6L420 70.9" stroke="#ffcf33" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path>
+<g fill="#ffcf33"><circle cx="110" cy="160" r="11"></circle><circle cx="265" cy="111.6" r="11"></circle><circle cx="420" cy="70.9" r="11"></circle></g>
+<g fill="#ffffff" font-size="30" font-weight="800" text-anchor="middle" stroke="var(--hero)" stroke-width="10" stroke-linejoin="round" paint-order="stroke"><text x="110" y="208">75%</text><text x="265" y="160">85%</text><text x="420" y="119">94%</text></g>
+<g fill="#ffffff" font-size="20" text-anchor="middle"><text x="110" y="314">50 images</text><text x="265" y="314">100 images</text><text x="416" y="314">200 images</text></g></svg></div></div></section><section class="split"><h2>In pictures</h2><div class="gal"><figure class="wide"><img src="images/project2/Output.png" alt="Two webcam frames with a detected face, labeled happy and fear" loading="lazy"><figcaption>Detected faces with predicted expressions</figcaption></figure><figure class="wide"><img src="images/project2/flowchart.png" alt="Flowchart of the face detection steps, split between CPU and GPU" loading="lazy"><figcaption>Detection pipeline</figcaption></figure></div></section><section class="split"><h2>Video</h2><div><iframe class="vid" src="https://www.youtube-nocookie.com/embed/TX85z9PriaI" title="Facial Expression project presentation" loading="lazy" allowfullscreen></iframe></div></section></div>
+<div class="next"><p>Next project</p><a href="project4.html">Smart Student Management System</a></div></div></main><footer class="foot"><div class="wrap"><span>© 2026 Abishek Prabakaran R</span><a href="https://www.linkedin.com/in/abishek-prabakaran-ramkumar/">LinkedIn</a><a href="https://github.com/Abijspy">GitHub</a><a href="https://scholar.google.com/citations?hl=en&amp;user=xMhP6tgAAAAJ">Google Scholar</a><a href="https://orcid.org/0000-0003-0592-2146">ORCID</a><a href="https://www.hackerrank.com/reachabishekr">HackerRank</a></div></footer>
+</body>
+</html>

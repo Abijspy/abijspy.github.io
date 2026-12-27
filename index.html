@@ -1,218 +1,44 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Redirecting…</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    html,
-    body {
-      width: 100%;
-      height: 100%;
-      margin: 0;
-    }
-
-    body {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      background: #f8fafc;
-      color: #0f172a;
-
-      font-family:
-        Inter,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        Roboto,
-        Helvetica,
-        Arial,
-        sans-serif;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 520px;
-      padding: 40px 24px;
-      text-align: center;
-    }
-
-    .spinner {
-      width: 52px;
-      height: 52px;
-
-      margin: 0 auto 28px;
-
-      border: 4px solid #e2e8f0;
-      border-top-color: #0f172a;
-
-      border-radius: 50%;
-
-      animation: spin 1s linear infinite;
-    }
-
-    h1 {
-      margin: 0 0 12px;
-
-      font-size: 28px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-    }
-
-    .message {
-      margin: 0;
-
-      color: #64748b;
-      font-size: 16px;
-      line-height: 1.6;
-    }
-
-    .timer {
-      margin-top: 20px;
-
-      font-size: 15px;
-      color: #475569;
-    }
-
-    .timer strong {
-      font-size: 18px;
-      color: #0f172a;
-    }
-
-    .progress {
-      width: 280px;
-      height: 4px;
-
-      margin: 26px auto 0;
-
-      background: #e2e8f0;
-      border-radius: 999px;
-
-      overflow: hidden;
-    }
-
-    .progress-bar {
-      width: 0%;
-      height: 100%;
-
-      background: #0f172a;
-
-      animation: progress 10s linear forwards;
-    }
-
-    .manual-link {
-      margin-top: 28px;
-
-      font-size: 14px;
-      color: #94a3b8;
-    }
-
-    .manual-link a {
-      color: #0f172a;
-      font-weight: 500;
-      text-decoration: none;
-    }
-
-    .manual-link a:hover {
-      text-decoration: underline;
-    }
-
-    @keyframes spin {
-      from {
-        transform: rotate(0deg);
-      }
-
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    @keyframes progress {
-      from {
-        width: 0%;
-      }
-
-      to {
-        width: 100%;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .spinner {
-        animation: none;
-      }
-
-      .progress-bar {
-        animation: none;
-        width: 100%;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abishek Prabakaran R | Machine learning and full-stack developer</title>
+<meta name="description" content="Machine learning, web and IoT projects by Abishek Prabakaran R, a B.Tech CSE graduate and co-author of published research.">
+<meta property="og:title" content="Abishek Prabakaran R | Machine learning and full-stack developer"><meta property="og:description" content="Machine learning, web and IoT projects by Abishek Prabakaran R, a B.Tech CSE graduate and co-author of published research."><meta property="og:type" content="website"><meta property="og:url" content="https://www.abishekprabakaran.com/">
+<link rel="canonical" href="https://www.abishekprabakaran.com/">
+<link rel="icon" href="favicon/favicon.ico" sizes="32x32"><link rel="icon" href="favicon/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="favicon/apple-touch-icon.png"><link rel="manifest" href="favicon/site.webmanifest">
+<meta name="theme-color" content="#1438c8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<link rel="stylesheet" href="redesign.css">
+<script src="redesign.js"></script>
 </head>
-
-<body>
-
-  <div class="container">
-
-    <div class="spinner"></div>
-
-    <h1>I’m redirecting you</h1>
-
-    <p class="message">
-      Please wait a moment while I take you to my website.
-    </p>
-
-    <div class="timer">
-      Redirecting in <strong id="seconds">10</strong> seconds
-    </div>
-
-    <div class="progress">
-      <div class="progress-bar"></div>
-    </div>
-
-    <div class="manual-link">
-      Not redirected?
-      <a href="https://abishekprabakaran.com/">
-        Continue to my website
-      </a>
-    </div>
-
-  </div>
-
-  <script>
-    (() => {
-      const redirectURL = "https://abishekprabakaran.com/";
-      const delay = 10000;
-
-      const secondsElement = document.getElementById("seconds");
-
-      let remaining = 10;
-
-      const countdown = setInterval(() => {
-        remaining--;
-
-        if (remaining >= 0) {
-          secondsElement.textContent = remaining;
-        }
-
-        if (remaining <= 0) {
-          clearInterval(countdown);
-        }
-      }, 1000);
-
-      // Redirect ONLY after the full 10 seconds.
-      setTimeout(() => {
-        window.location.href = redirectURL;
-      }, delay);
-    })();
-  </script>
-
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="name" href="#main">Abishek Prabakaran R</a>
+<nav class="links" aria-label="Main"><a href="#projects">Projects</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<button class="icon" type="button" id="theme" aria-label="Dark theme" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"></path></svg></button>
+<details class="menu"><summary class="icon" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary><nav aria-label="Mobile"><a href="#projects">Projects</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav></details>
+</div></header><main id="main">
+<section class="hero"><div class="wrap"><div><h1>I turn data and models into working software.</h1><p>I’m Abishek, a computer science graduate in Chennai, now studying data science at IIT Madras. I build machine learning, web and IoT projects, and I’ve co&#8209;authored published research.</p><div class="btns"><a class="btn sun" href="#projects">View projects</a><a class="btn ghost" href="Resumes/ABISHEK-PRABAKARAN-RAMKUMAR-Resume-20260219.pdf">Résumé (PDF)</a><a class="btn ghost" href="#contact">Contact me</a></div></div>
+<figure><svg viewBox="0 0 480 330" role="img" aria-label="Line chart. Average accuracy: 75% with 50 images, 85% with 100 images, 94% with 200 images." fill="none" font-family="Archivo, sans-serif">
+<g stroke="#ffffff" stroke-opacity=".35" stroke-width="1.5"><path d="M56 40H470M56 160H470M56 280H470"></path></g>
+<g fill="#ffffff" font-size="20"><text x="0" y="46">100%</text><text x="0" y="166">75%</text><text x="0" y="286">50%</text></g>
+<path d="M110 160L265 111.6L420 70.9" stroke="#ffcf33" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path>
+<g fill="#ffcf33"><circle cx="110" cy="160" r="11"></circle><circle cx="265" cy="111.6" r="11"></circle><circle cx="420" cy="70.9" r="11"></circle></g>
+<g fill="#ffffff" font-size="30" font-weight="800" text-anchor="middle" stroke="var(--hero)" stroke-width="10" stroke-linejoin="round" paint-order="stroke"><text x="110" y="208">75%</text><text x="265" y="160">85%</text><text x="420" y="119">94%</text></g>
+<g fill="#ffffff" font-size="20" text-anchor="middle"><text x="110" y="314">50 images</text><text x="265" y="314">100 images</text><text x="416" y="314">200 images</text></g></svg><figcaption>Average accuracy of my team’s face expression model, by image set size. <a href="project2.html">See how it works</a></figcaption></figure></div></section>
+<div class="wrap"><section class="sec" id="projects"><h2>Projects</h2><article class="proj"><svg viewBox="0 0 480 300" aria-hidden="true" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#0b1430"><rect width="480" height="300" fill="#ffcf33" stroke="none"></rect><circle cx="240" cy="154" r="76" fill="#fff"></circle><path d="M212 134v10M268 134v10M204 176q36 38 72 0"></path><path d="M130 92V44h48M302 44h48v48M350 216v48h-48M178 264h-48v-48" stroke="#1438c8" stroke-width="10"></path></svg><div><h3>Face Expression Recognition</h3><p>Finds a face, then classifies its expression with a convolutional neural network.</p><p class="proof">94% average accuracy on the 200-image set.</p><a class="go" href="project2.html" aria-label="Read the Face Expression Recognition case study">Read the case study</a></div></article><article class="proj"><svg viewBox="0 0 480 300" aria-hidden="true" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#0b1430"><rect width="480" height="300" fill="#a8e0cc" stroke="none"></rect><rect x="92" y="44" width="296" height="212" rx="10" fill="#fff"></rect><path d="M92 92h296M164 92v164"></path><path d="M112 124h30M112 154h30M112 184h30"></path><path d="M190 126h92M190 164h70M190 202h84"></path><path d="M322 126l10 10 20-22M322 164l10 10 20-22" stroke="#1438c8"></path><path d="M326 196l20 20M346 196l-20 20"></path></svg><div><h3>Smart Student Management System</h3><p>A full-stack Django app for student records, attendance, results and fee payments.</p><p class="proof">Capstone project. I built the frontend pages.</p><a class="go" href="project4.html" aria-label="Read the Smart Student Management System case study">Read the case study</a></div></article><article class="proj"><svg viewBox="0 0 480 300" aria-hidden="true" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#fff"><rect width="480" height="300" fill="#1438c8" stroke="none"></rect><path d="M64 146h112v94H64z" fill="#7fa2ff" stroke="none"></path><path d="M64 146q28-14 56 0t56 0"></path><rect x="64" y="66" width="112" height="176" rx="8"></rect><path d="M120 242v30h222v-30M286 142l84-68 84 68M304 128v114h132V128M350 242v-54h36v54"></path><circle cx="231" cy="272" r="17" fill="#ffcf33" stroke="#1438c8"></circle><path d="M206 60a30 30 0 0 1 44 0M192 44a50 50 0 0 1 72 0" stroke="#ffcf33"></path><circle cx="228" cy="78" r="5" fill="#ffcf33" stroke="none"></circle></svg><div><h3>Smart Water Supply and Management System</h3><p>Uses IoT sensors to track water level, purity, flow and leaks from source to household.</p><p class="proof">Published in IJRTE in 2022, with a related book chapter in 2023.</p><a class="go" href="project3.html" aria-label="Read the Smart Water Supply and Management System case study">Read the case study</a></div></article><article class="proj"><svg viewBox="0 0 480 300" aria-hidden="true" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#0b1430"><rect width="480" height="300" fill="#c3d1ff" stroke="none"></rect><path d="M238 128h136a12 12 0 0 1 12 12v76a12 12 0 0 1-12 12h-12v28l-30-28h-94a12 12 0 0 1-12-12v-76a12 12 0 0 1 12-12z" fill="#1438c8"></path><path d="M104 46h176a12 12 0 0 1 12 12v80a12 12 0 0 1-12 12H156l-34 30v-30h-18a12 12 0 0 1-12-12V58a12 12 0 0 1 12-12z" fill="#fff"></path><path d="M122 82h136M122 114h84"></path><path d="M338 158v40M318 178h40" stroke="#fff"></path></svg><div><h3>COVID-19 Chatbot</h3><p>Answers questions about symptoms, nearby hospitals and emergency numbers.</p><p class="proof">Two versions: a guided desktop app and a free-text chatbot.</p><a class="go" href="project1.html" aria-label="Read the COVID-19 Chatbot case study">Read the case study</a></div></article></section><section class="sec split" id="research"><h2>Research</h2><div class="rows">
+<div><h3><a href="https://doi.org/10.35940/ijrte.C7270.0911322">Smart Water Supply and Management System</a></h3><p>International Journal of Recent Technology and Engineering, volume 11, issue 3. Co&#8209;author.</p><p class="when">September 2022</p></div>
+<div><h3><a href="https://stm.bookpi.org/RADER-V1/article/view/10105">Sophisticated Water Quality and Management System</a></h3><p>Chapter in Research and Developments in Engineering Research, volume 1. Co&#8209;author.</p><p class="when">March 2023</p></div></div></section>
+<section class="sec split" id="experience"><h2>Experience</h2><div class="rows">
+<div><h3>Full Stack Development Program, Mirrar DoNext</h3><p class="when">February to March 2023</p><p>Learned frontend development (HTML, JavaScript, Vue), backend basics (PHP, Python, Node) and databases (MySQL, SQLite, MongoDB).</p></div>
+<div><h3>SHAASTRA2020, Verzeo LTD</h3><p class="when">November 2019 to February 2020</p><p>Built analytics that rated women’s clothing from CSV review data, and analyzed product popularity across age groups.</p></div></div></section>
+<section class="sec split" id="education"><h2>Education</h2><div class="rows">
+<div><h3>B.S. in Data Science and Applications, IIT Madras</h3><p class="when">May 2025 to present</p><p>Foundation level in progress.</p></div>
+<div><h3>B.Tech in Computer Science and Engineering, VIT Bhopal University</h3><p class="when">2019 to 2023</p></div></div></section>
+<section class="sec split" id="skills"><h2>Skills</h2><dl class="skills"><div><dt>Data and machine learning</dt><dd>Python, OpenCV, NLTK, CNNs</dd></div><div><dt>Web</dt><dd>JavaScript, React, Django, HTML, CSS</dd></div><div><dt>Databases</dt><dd>SQL, MySQL, SQLite</dd></div><div><dt>Cloud and hardware</dt><dd>AWS basics, IoT / Embedded</dd></div></dl></section>
+<section class="sec split" id="certificates"><h2>Certificates</h2><div><ul class="certs"><li><span>PG Certificate Program in Cloud Computing and DevOps</span><a href="Certificates/Certificate_EICTIITR-PGCCD-B1-25-04.pdf" aria-label="View certificate: PG Certificate Program in Cloud Computing and DevOps">View</a></li><li><span>AWS Cloud Practitioner Essentials</span><a href="Certificates/AWS%20CPE%20Certificate.pdf" aria-label="View certificate: AWS Cloud Practitioner Essentials">View</a></li><li><span>HackerRank Problem Solving (Intermediate)</span><a href="Certificates/Hackerrank%20problem_solving_intermediate%20Certificate.pdf" aria-label="View certificate: HackerRank Problem Solving (Intermediate)">View</a></li><li><span>HackerRank SQL (Intermediate)</span><a href="Certificates/Hackerrank%20sql_intermediate%20Certificate.pdf" aria-label="View certificate: HackerRank SQL (Intermediate)">View</a></li></ul><details class="more"><summary>7 more certificates</summary><ul class="certs"><li><span>Ultimate AWS Cloud Practitioner CLF-C02, Udemy</span><a href="Certificates/Udemy%20AWS%20CLOUD%20PRACTITONER%20CLF-02%20CERTIFICATE.pdf" aria-label="View certificate: Ultimate AWS Cloud Practitioner CLF-C02, Udemy">View</a></li><li><span>NASSCOM Skill Up, AI Foundations</span><a href="Certificates/Skill%20Up%20Nasscom%20Certificate.pdf" aria-label="View certificate: NASSCOM Skill Up, AI Foundations">View</a></li><li><span>Mirrar DoNext Full Stack Program</span><a href="Certificates/Certificate%20for%20Full%20Stack%20Development%20Program.pdf" aria-label="View certificate: Mirrar DoNext Full Stack Program">View</a></li><li><span>Cisco NDG Linux Unhatched</span><a href="Certificates/Abishek%20PrabakarRamkumar-NDG%20Linux%20Unhatc-certificate.pdf" aria-label="View certificate: Cisco NDG Linux Unhatched">View</a></li><li><span>HackerRank Python (Basic)</span><a href="Certificates/Hackerrank%20python_basic%20Certificate.pdf" aria-label="View certificate: HackerRank Python (Basic)">View</a></li><li><span>HackerRank SQL (Basic)</span><a href="Certificates/Hackerrank%20sql_basic%20Certificate.pdf" aria-label="View certificate: HackerRank SQL (Basic)">View</a></li><li><span>HackerRank Problem Solving (Basic)</span><a href="Certificates/Hackerrank%20problem_solving_basic%20Certificate.pdf" aria-label="View certificate: HackerRank Problem Solving (Basic)">View</a></li></ul></details></div></section></div><section class="talk" id="contact"><div class="wrap"><img src="images/New%20Passport%20Size.jpg" alt="Abishek Prabakaran R" width="200" height="250"><div><h2>Let’s work together</h2><p>I’m looking for roles in data science, machine learning and full-stack development. I typically respond within a few days.</p><a class="btn" href="mailto:reachabishekr@gmail.com">reachabishekr@gmail.com</a></div></div></section></main><footer class="foot"><div class="wrap"><span>© 2026 Abishek Prabakaran R</span><a href="https://www.linkedin.com/in/abishek-prabakaran-ramkumar/">LinkedIn</a><a href="https://github.com/Abijspy">GitHub</a><a href="https://scholar.google.com/citations?hl=en&amp;user=xMhP6tgAAAAJ">Google Scholar</a><a href="https://orcid.org/0000-0003-0592-2146">ORCID</a><a href="https://www.hackerrank.com/reachabishekr">HackerRank</a></div></footer>
 </body>
 </html>
