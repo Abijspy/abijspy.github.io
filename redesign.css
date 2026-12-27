@@ -37,11 +37,12 @@ body{margin:0}
 .sec{padding-top:104px}
 .sec>h2{margin-bottom:36px}
 .feat{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:48px;align-items:center;margin-bottom:64px}
-.feat img,.cards img{width:100%;height:auto;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#fff}
+.ph{overflow:hidden;border-radius:8px;border:1px solid var(--line);background:#fff}
+.ph img{width:100%;height:auto;object-fit:cover}
 .feat h3{font-size:clamp(28px,3.2vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.12}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 32px}
 .cards article{display:flex;flex-direction:column}
-.cards img{aspect-ratio:16/10;margin-bottom:20px}
+.cards .ph{margin-bottom:20px}.cards img{aspect-ratio:16/10}
 .feat p,.cards p{margin-top:12px;color:var(--mute)}
 .page .proof{color:var(--ink);font-weight:700}
 .page .tags{list-style:none;padding:0;margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
@@ -97,3 +98,40 @@ body{margin:0}
 }
 @media(max-width:560px){.hero .btns{display:grid;grid-template-columns:1fr 1fr}.hero .btn{text-align:center;padding-inline:8px}.page .txtlink{grid-column:1/-1;padding-inline:0;justify-self:start}.skills,.gal{grid-template-columns:minmax(0,1fr)}.foot span{width:100%}}
 @media print{.top,.vid{display:none}}
+/* Effects: frosted header, entrance, scroll reveal, hover, theme fade */
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
+.top{background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5)}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.hero h1,.hero p,.hero .btns,.hero .me,.case h1,.case p,.case .btns{animation:rise .5s cubic-bezier(.2,.7,.2,1) backwards}
+.hero p,.case p{animation-delay:.08s}
+.hero .open,.hero .me,.case .btns{animation-delay:.16s}
+.hero .btns{animation-delay:.24s}
+.wait{opacity:0}
+.show{animation:rise .55s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--d,0s)}
+.btn{transition:transform .18s,box-shadow .18s}
+.btn:active{transform:translateY(0) scale(.98)}
+.ph img{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.orb,.cut,.rays{transition:transform .55s cubic-bezier(.3,1.5,.5,1),opacity .3s}
+.fade,.fade *{transition:background-color .35s,color .35s,border-color .35s!important}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+.btn:hover:not(:active){transform:translateY(-2px);box-shadow:0 6px 16px rgb(11 20 48/.28)}
+.feat:hover .ph img,.cards article:hover .ph img{transform:scale(1.04)}
+}
+
+/* Theme switch: sun turns into moon, and the new theme spreads out from the button */
+.orb,.rays{transform-origin:12px 12px}
+.cut{transform:translate(10px,-9px)}
+[data-theme=dark] .orb{transform:scale(1.75) rotate(-10deg)}
+[data-theme=dark] .cut{transform:translate(2.4px,-2px)}
+[data-theme=dark] .rays{transform:rotate(90deg) scale(.3);opacity:0}
+#theme{view-transition-name:theme-button}
+::view-transition{pointer-events:none}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(theme-button){display:none}
+::view-transition-new(theme-button){animation:none}
+@keyframes spread{from{clip-path:circle(0 at var(--x) var(--y))}to{clip-path:circle(var(--r) at var(--x) var(--y))}}
+[data-theme=dark]::view-transition-new(root){animation:spread .65s cubic-bezier(.4,0,.2,1) both}
+[data-theme=light]::view-transition-old(root){z-index:1;animation:spread .65s cubic-bezier(.4,0,.2,1) reverse both}
